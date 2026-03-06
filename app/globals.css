@@ -1,26 +1,258 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── Design tokens ─────────────────────────────────────────────── */
+:root {
+  --radius: 0.5rem;
+  --bg: #050810;
+  --surface: #0d1526;
+  --surface-2: #162033;
+  --border-c: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(255, 255, 255, 0.2);
+  --accent: #22d3ee;
+  /* single cyan accent */
+  --accent-dim: rgba(34, 211, 238, 0.12);
+  --accent-border: rgba(34, 211, 238, 0.25);
+  --success: #4ade80;
+  /* green — cleared only */
+  --gold: #eab308;
+  /* gold — rank only */
+  --text-1: #f1f5f9;
+  /* primary text */
+  --text-2: #64748b;
+  /* secondary / muted */
+  --text-3: #334155;
+  /* very muted */
+
+  /* shadcn compat */
+  --background: var(--bg);
+  --foreground: var(--text-1);
+  --card: var(--surface);
+  --card-foreground: var(--text-1);
+  --primary: var(--accent);
+  --primary-foreground: var(--bg);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-2);
+  --border: var(--border-c);
+  --input: var(--border-c);
+  --ring: var(--accent);
+  --popover: var(--surface);
+  --popover-foreground: var(--text-1);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text-1);
+  --accent-color: var(--surface-2);
+  --accent-foreground: var(--text-1);
+  --destructive: #ef4444;
+}
+
+.dark {
+  /* mirror for shadcn dark mode compat */
+  --background: var(--bg);
+  --foreground: var(--text-1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
+/* ── Page ──────────────────────────────────────────────────────── */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+/* ── Animation ─────────────────────────────────────────────────── */
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Card ──────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-c);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+}
+
+.card.cleared {
+  border-color: rgba(74, 222, 128, 0.3) !important;
+  box-shadow: 0 0 24px rgba(74, 222, 128, 0.07) !important;
+}
+
+/* Phase card: colored left border per level */
+.phase-0 {
+  border-left: 3px solid #22d3ee !important;
+}
+
+.phase-1 {
+  border-left: 3px solid #a78bfa !important;
+}
+
+.phase-2 {
+  border-left: 3px solid #fb923c !important;
+}
+
+.phase-3 {
+  border-left: 3px solid #4ade80 !important;
+}
+
+.phase-4 {
+  border-left: 3px solid #f472b6 !important;
+}
+
+.phase-5 {
+  border-left: 3px solid #facc15 !important;
+}
+
+.phase-0.cleared,
+.phase-1.cleared,
+.phase-2.cleared,
+.phase-3.cleared,
+.phase-4.cleared,
+.phase-5.cleared {
+  border-left-color: #4ade80 !important;
+}
+
+/* ── XP bar ────────────────────────────────────────────────────── */
+.xp-track {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--border-c);
+  overflow: hidden;
+}
+
+.xp-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #0ea5e9, var(--accent), #818cf8);
+  background-size: 200% auto;
+  animation: shimmer 2s linear infinite;
+  transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.xp-fill.done {
+  background: var(--success);
+  animation: none;
+}
+
+/* ── Small pill ────────────────────────────────────────────────── */
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--surface-2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+/* ── Quest row ─────────────────────────────────────────────────── */
+.q-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.13s;
+}
+
+.q-row:hover {
+  background: var(--surface-2);
+}
+
+.q-row label {
+  font-size: 13px;
+  color: var(--text-2);
+  cursor: pointer;
+  line-height: 1.5;
+  padding-top: 1px;
+}
+
+.q-row.done {
+  opacity: 0.4;
+}
+
+.q-row.done label {
+  text-decoration: line-through;
+  color: var(--success);
+}
+
+/* ── Checkbox ──────────────────────────────────────────────────── */
+[data-slot="checkbox"] {
+  flex-shrink: 0 !important;
+  margin-top: 2px !important;
+  border-radius: 4px !important;
+  border-color: var(--text-3) !important;
+  background: transparent !important;
+}
+
+[data-slot="checkbox"][data-state="checked"] {
+  background: rgba(74, 222, 128, 0.15) !important;
+  border-color: rgba(74, 222, 128, 0.5) !important;
+}
+
+/* ── Accordion ─────────────────────────────────────────────────── */
+[data-slot="accordion-trigger"] {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--text-3) !important;
+  padding: 12px 0 !important;
+}
+
+[data-slot="accordion-trigger"]:hover {
+  color: var(--text-2) !important;
+  text-decoration: none !important;
 }

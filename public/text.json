@@ -1,0 +1,297 @@
+{
+
+  "Phase_0_Mindset_Reset_Week_1_2": {
+
+    "Goal": "Build thinking clarity and remove fear of complexity.",
+
+    "Topics": [
+
+      "Big-O, Big-Theta, Big-Omega (deep understanding, not memorization)",
+
+      "Worst, Average, Best case analysis",
+
+      "Recursion thinking (call stack visualization)",
+
+      "Time vs Space tradeoff",
+
+      "Basic mathematical reasoning (log, exponent growth, combinations)"
+
+    ],
+
+    "Practice_Target": {
+
+      "Problems": 25,
+
+      "Focus": "Recursion + Time Complexity derivation",
+
+      "Difficulty": "Easy to Medium"
+
+    },
+
+    "Coding_Rule": "Write every recursive solution manually. Explain time complexity aloud after solving.",
+
+    "Outcome": "Able to derive complexity confidently and think recursively without fear."
+
+  },
+
+  "Phase_1_Foundation_Strength_Week_3_6": {
+
+    "Goal": "Master core patterns used in 70% of interviews.",
+
+    "Modules": {
+
+      "Arrays_and_Strings": [
+
+        "Sliding Window",
+
+        "Two Pointer Technique",
+
+        "Prefix Sum",
+
+        "Kadane’s Algorithm",
+
+        "Binary Search (normal + on answer)",
+
+        "Hashing for frequency and substring problems"
+
+      ],
+
+      "Practice_Target": {
+
+        "Problems": 90,
+
+        "Difficulty": "Easy + Medium",
+
+        "Revisions": "Re-solve 20 selected problems after 1 week"
+
+      },
+
+      "Coding_Rule": "No AI assistance. Solve in 30 minutes max. Debug manually."
+
+    },
+
+    "Outcome": "Instant pattern recognition in array/string problems."
+
+  },
+
+  "Phase_2_Data_Structure_Control_Week_7_10": {
+
+    "Goal": "Gain confidence with structured data.",
+
+    "Modules": {
+
+      "Linked_List": [
+
+        "Reverse",
+
+        "Cycle Detection",
+
+        "Merge Lists",
+
+        "Fast & Slow Pointer"
+
+      ],
+
+      "Stack_and_Queue": [
+
+        "Monotonic Stack",
+
+        "Next Greater Element",
+
+        "Valid Parentheses",
+
+        "Sliding Window Maximum"
+
+      ],
+
+      "Heap": [
+
+        "Min Heap / Max Heap usage",
+
+        "Top K problems"
+
+      ]
+
+    },
+
+    "Practice_Target": {
+
+      "Problems": 70,
+
+      "Difficulty": "Medium",
+
+      "Mock_Tests": "1 per week"
+
+    },
+
+    "Coding_Rule": "Implement Linked List and Heap from scratch at least once."
+
+  },
+
+  "Phase_3_Trees_and_Graphs_Week_11_16": {
+
+    "Goal": "Master traversal and structural thinking.",
+
+    "Modules": {
+
+      "Trees": [
+
+        "DFS (Pre, In, Post)",
+
+        "BFS (Level Order)",
+
+        "Height, Diameter",
+
+        "Lowest Common Ancestor",
+
+        "BST validation and Kth smallest"
+
+      ],
+
+      "Graphs": [
+
+        "Adjacency List representation",
+
+        "BFS, DFS",
+
+        "Cycle Detection",
+
+        "Topological Sort",
+
+        "Dijkstra",
+
+        "Minimum Spanning Tree"
+
+      ]
+
+    },
+
+    "Practice_Target": {
+
+      "Problems": 100,
+
+      "Difficulty": "Medium + Few Hard"
+
+    },
+
+    "Coding_Rule": "Draw structure before coding. Explain traversal logic clearly."
+
+  },
+
+  "Phase_4_Dynamic_Programming_Week_17_22": {
+
+    "Goal": "Develop optimization instinct.",
+
+    "Modules": [
+
+      "1D DP (Fibonacci, Climbing Stairs)",
+
+      "0/1 Knapsack",
+
+      "Longest Common Subsequence",
+
+      "Longest Increasing Subsequence",
+
+      "DP on Trees",
+
+      "DP on Graph basics"
+
+    ],
+
+    "Practice_Target": {
+
+      "Problems": 70,
+
+      "Difficulty": "Medium to Hard"
+
+    },
+
+    "Coding_Rule": "Start with recursion → add memoization → convert to tabulation."
+
+  },
+
+  "Phase_5_Advanced_Optional_Week_23_26": {
+
+    "Goal": "Edge over competition (Google-level depth).",
+
+    "Modules": [
+
+      "Trie",
+
+      "Disjoint Set Union",
+
+      "Segment Tree",
+
+      "Fenwick Tree",
+
+      "KMP",
+
+      "Bitmask DP basics"
+
+    ],
+
+    "Practice_Target": {
+
+      "Problems": 40,
+
+      "Difficulty": "Medium + Hard"
+
+    },
+
+    "Condition": "Only if aiming for top-tier product companies."
+
+  },
+
+  "Total_Practice_Goal": {
+
+    "Campus_Level": "300 Quality Problems",
+
+    "Google_Level": "400-450 Quality Problems",
+
+    "Revisions": "Re-solve 30% of solved problems within 2 weeks",
+
+    "Mock_Interviews": "Bi-weekly after Phase 2"
+
+  },
+
+  "Daily_Routine_Template": {
+
+    "Day_Plan": [
+
+      "1 New Problem (Medium)",
+
+      "1 Pattern Reinforcement Problem",
+
+      "Time Complexity Explanation Practice (5 minutes verbal)",
+
+      "Manual Code Writing"
+
+    ],
+
+    "Weekend": [
+
+      "1 Timed Mock (90 minutes)",
+
+      "Error Analysis and Weakness Review"
+
+    ]
+
+  },
+
+  "Golden_Rules": [
+
+    "Depth over breadth",
+
+    "Struggle 30 minutes before seeing solution",
+
+    "Never copy code directly",
+
+    "Re-solve difficult problems after 7 days",
+
+    "Explain solution aloud as if teaching interviewer"
+
+  ],
+
+  "Final_Outcome": "Strong DSA logic, confident implementation, interview-ready thinking with distinction-level mastery."
+
+}
